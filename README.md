@@ -54,5 +54,36 @@ SSC_PROFILE=/path/to/profile npm test
 - `src/state/`: editor state and theme
 - `src/components/`: UI
 
-This is a frontend-only app with no backend. Surfer and board names come from the original web decryptor this
-project is based on.
+- `api/`: the backend (Vercel Functions)
+
+Surfer and board names come from the original web decryptor this project is based on.
+
+## Backend
+
+The backend lives in `api/` and deploys together with the site on Vercel: each file becomes an endpoint
+(`api/health.ts` is served at `/api/health`). Files and folders starting with `_` are helpers, not endpoints.
+
+| Endpoint          | Method | Purpose                                         |
+| ----------------- | ------ | ----------------------------------------------- |
+| `/api/health`     | GET    | Returns `{"status":"ok"}` to confirm it's live. |
+
+Run the site and the API together locally with the [Vercel CLI](https://vercel.com/docs/cli): `vercel dev`.
+
+## Security
+
+**Save files never leave the browser.** Decoding, editing and re-encoding all happen on the user's device. This is
+the app's main privacy promise, and it's enforced:
+
+- `src/security.test.ts` fails if frontend code gains any way to send data (`fetch`, `XMLHttpRequest`,
+  `sendBeacon`, WebSockets and so on), or if `index.html` gets inline scripts or third-party URLs.
+- `vercel.json` sets a strict Content-Security-Policy: only this site's own scripts, styles and fonts load,
+  and `connect-src 'self'` means the page can't send data to any other site, even if a dependency tried to.
+  It also blocks framing, sniffing, referrers and unused device permissions.
+- `npm run build && npm run preview` serves the built site with the same headers, to test under the real policy.
+
+Rules for any future endpoint in `api/`:
+
+1. Never accept save files or player data.
+2. Answer only the methods it needs (others get 405), and validate every input.
+3. No CORS headers: the API is same-origin only.
+4. Keep secrets in Vercel environment variables, never in the repo.

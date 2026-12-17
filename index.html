@@ -7,15 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <title>Coins City: Subway Surfers City save editor</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script>
-    // Pick the theme before first paint so there's no flash: saved choice, else the device setting.
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('coins-city-theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.dataset.theme = t;
-    })();
-  </script>
+  <script src="/theme-init.js"></script>
 </head>
 <body>
   <div id="root"></div>
