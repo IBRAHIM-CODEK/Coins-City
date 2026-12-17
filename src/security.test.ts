@@ -24,6 +24,17 @@ describe('frontend never sends data anywhere', () => {
     expect(readFileSync(file, 'utf8')).not.toMatch(NETWORK);
   });
 
+  it('analytics only records page views, never custom events or data', () => {
+    // Vercel's track() can attach custom data to events; it must never be used here.
+    for (const file of files) {
+      const src = readFileSync(file, 'utf8');
+      expect(src).not.toMatch(/\btrack\b[^;]*from\s*['"]@vercel\/analytics/);
+      expect(src).not.toMatch(/window\.va\s*\(/);
+    }
+    const main = readFileSync(join(root, 'src', 'main.tsx'), 'utf8');
+    expect(main).toMatch(/<Analytics beforeSend=\{scrubUrl\}/);
+  });
+
   it('index.html has no inline scripts and loads nothing from other sites', () => {
     const html = readFileSync(join(root, 'index.html'), 'utf8');
     expect(html).not.toMatch(/<script(?![^>]*\bsrc=)[^>]*>/); // every <script> has a src

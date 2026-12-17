@@ -81,6 +81,17 @@ the app's main privacy promise, and it's enforced:
   It also blocks framing, sniffing, referrers and unused device permissions.
 - `npm run build && npm run preview` serves the built site with the same headers, to test under the real policy.
 
+### Analytics
+
+The site uses [Vercel Web Analytics](https://vercel.com/docs/analytics) to count visits. It records page views
+only: the page path, referring site, country, browser and device type. It uses no cookies, and events go to the
+site's own `/_vercel/insights` endpoint, so the security policy above doesn't need loosening. Query strings and
+`#fragments` are stripped from URLs before sending (`src/lib/analytics.ts`), and a test forbids custom events,
+so nothing about a save can be reported.
+
+To turn it on: in the Vercel dashboard, open the project, go to **Analytics** and click **Enable**. Data appears
+after the next deployment. Locally (`npm run dev`) it only logs to the browser console.
+
 Rules for any future endpoint in `api/`:
 
 1. Never accept save files or player data.
