@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Edit your Subway Surfers City profile save in the browser. Only the values you change are touched.">
+  <meta name="color-scheme" content="light dark">
+  <title>Coins City: Subway Surfers City save editor</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    // Pick the theme before first paint so there's no flash: saved choice, else the device setting.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('coins-city-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

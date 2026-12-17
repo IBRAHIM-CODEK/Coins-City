@@ -1,0 +1,11 @@
+node_modules
+dist
+*.local
+.DS_Store
+.vite
+
+# Never commit real save files: they contain player names and tags
+profile
+profile.json
+profile_*
+*.profile
