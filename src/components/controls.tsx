@@ -125,7 +125,11 @@ export function Toggle({
   );
 }
 
-/** A native <dialog>, opened as a modal while `open` is true. */
+/**
+ * A native <dialog>, opened as a modal while `open` is true.
+ * Its content is only rendered while open, so closed dialogs don't add hidden or repeated
+ * text to the pre-rendered page that search engines read.
+ */
 export function Dialog({ open, onClose, title, intro, children, footer }: {
   open: boolean; onClose: () => void; title: string; intro?: ReactNode; children: ReactNode; footer: ReactNode;
 }) {
@@ -139,11 +143,13 @@ export function Dialog({ open, onClose, title, intro, children, footer }: {
   const titleId = useId();
   return (
     <dialog ref={ref} onClose={onClose} aria-labelledby={titleId}>
-      <div className="dlg">
-        <header><h3 id={titleId}>{title}</h3>{intro && <p>{intro}</p>}</header>
-        <div className="list">{children}</div>
-        <footer>{footer}</footer>
-      </div>
+      {open && (
+        <div className="dlg">
+          <header><h3 id={titleId}>{title}</h3>{intro && <p>{intro}</p>}</header>
+          <div className="list">{children}</div>
+          <footer>{footer}</footer>
+        </div>
+      )}
     </dialog>
   );
 }

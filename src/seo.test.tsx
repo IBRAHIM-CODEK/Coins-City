@@ -45,6 +45,12 @@ describe('pre-rendered start screen', () => {
     expect(h1).toContain('Subway Surfers City');
   });
 
+  it('leaves closed pop-ups empty, so no text is hidden or repeated', () => {
+    expect(page).not.toContain('Downloaded. Now put it back.');
+    expect(page).not.toContain('Your changes');
+    expect(page.match(/Find the profile file on your phone/g)).toHaveLength(1);
+  });
+
   it('includes every FAQ question and answer as text', () => {
     for (const f of FAQ) {
       expect(page).toContain(f.q.replace(/'/g, '&#x27;'));
