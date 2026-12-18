@@ -58,6 +58,28 @@ SSC_PROFILE=/path/to/profile npm test
 
 Surfer and board names come from the original web decryptor this project is based on.
 
+## Search engines (SEO)
+
+- **Pre-rendered HTML:** `npm run build` renders the start screen to static HTML (`src/entry-server.tsx`,
+  `scripts/prerender.mjs`), so search engines and link previews see the real text without running JavaScript.
+  The browser then attaches to it (`hydrateRoot` in `src/main.tsx`).
+- **Head tags:** title, description, canonical URL, Open Graph and Twitter tags, theme colours, icons and a web
+  app manifest (`index.html`, `public/site.webmanifest`).
+- **Structured data:** `WebApplication` and `FAQPage` JSON-LD, built from the same questions shown on the page
+  (`src/content/faq.ts`).
+- **robots.txt and sitemap.xml** are generated at build time. `/api/` is kept out of search results.
+- **Link preview image and icons:** `public/og-image.png` and the PNG icons come from `scripts/images/`.
+  After changing the design, regenerate them with `node scripts/render-images.mjs` (needs Chrome or Edge).
+- `src/seo.test.tsx` checks the head tags, that the files exist, and that the start screen pre-renders.
+
+**The site's address.** Canonical tags, the sitemap and preview images need the full address. On Vercel it's
+picked up automatically from the production domain. To use a custom domain, or to build elsewhere, set the
+`SITE_URL` environment variable (for example `https://coins.example.com`).
+
+**After the first deploy:** add the site to [Google Search Console](https://search.google.com/search-console)
+and [Bing Webmaster Tools](https://www.bing.com/webmasters), then submit `/sitemap.xml` in each. That's what gets
+the site crawled and indexed quickly.
+
 ## Backend
 
 The backend lives in `api/` and deploys together with the site on Vercel: each file becomes an endpoint

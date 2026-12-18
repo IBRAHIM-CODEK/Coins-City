@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Dialog } from './components/controls';
+import { FaqSection } from './components/faq';
 import { FindSteps, ReturnSteps } from './components/guides';
 import { AllValuesPanel, PlayerPanel, RosterPanel, SeasonPanel, WalletPanel } from './components/panels';
 import { child, nodeAt } from './lib/json';
@@ -121,7 +122,10 @@ export default function App() {
       <main className="wrap">
         {!loaded ? (
           <section className="opener" aria-labelledby="open-title">
-            <h1 id="open-title" className="hero">Change only what you want.</h1>
+            <h1 id="open-title" className="hero-h1">
+              <span className="hero">Change only what you want.</span>{' '}
+              <span className="hero-sub">A save editor for Subway Surfers City</span>
+            </h1>
             <p className="lede">
               Open your <b>profile</b> save, change coins, keys, surfers, boards and more, then download it. Every value you don't touch
               stays exactly as it was. Nothing is uploaded: it all happens here in your browser.
@@ -139,6 +143,7 @@ export default function App() {
                 {openError && <div className="err-box" role="alert">{openError}</div>}
               </li>
             </ol>
+            <FaqSection />
           </section>
         ) : (
           <section aria-label="Editor">
@@ -170,6 +175,14 @@ export default function App() {
           </section>
         )}
       </main>
+
+      {!loaded && (
+        <footer className="foot">
+          <div className="wrap">
+            <p>Coins City is a free fan-made tool. It isn't affiliated with or endorsed by SYBO. Subway Surfers is a trademark of SYBO Games.</p>
+          </div>
+        </footer>
+      )}
 
       {loaded && (
         <div className={'dock' + (changes.length ? ' has' : '')}>

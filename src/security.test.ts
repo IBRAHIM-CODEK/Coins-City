@@ -12,7 +12,7 @@ function sourceFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = join(dir, e.name);
     if (e.isDirectory()) return sourceFiles(p);
-    return /\.(ts|tsx|js)$/.test(e.name) && !/\.test\.ts$/.test(e.name) ? [p] : [];
+    return /\.(ts|tsx|js)$/.test(e.name) && !/\.test\.tsx?$/.test(e.name) ? [p] : [];
   });
 }
 
@@ -31,8 +31,8 @@ describe('frontend never sends data anywhere', () => {
       expect(src).not.toMatch(/\btrack\b[^;]*from\s*['"]@vercel\/analytics/);
       expect(src).not.toMatch(/window\.va\s*\(/);
     }
-    const main = readFileSync(join(root, 'src', 'main.tsx'), 'utf8');
-    expect(main).toMatch(/<Analytics beforeSend=\{scrubUrl\}/);
+    const app = readFileSync(join(root, 'src', 'Root.tsx'), 'utf8');
+    expect(app).toMatch(/<Analytics beforeSend=\{scrubUrl\}/);
   });
 
   it('index.html has no inline scripts and loads nothing from other sites', () => {

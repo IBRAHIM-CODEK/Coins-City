@@ -61,12 +61,14 @@ header.top .wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wra
 /* ---------- open screen ---------- */
 .opener { padding: 34px 0 40px; }
 /* The one loud thing: a game-logo style headline */
+.hero-h1 { margin: 0 0 26px; }
 .hero {
-  font-size: clamp(48px, 9vw, 104px); line-height: .98; margin: 0 0 26px; max-width: 10ch; color: var(--sun);
+  display: block; font-size: clamp(48px, 9vw, 104px); line-height: .98; max-width: 10ch; color: var(--sun);
   transform: skew(-5deg); transform-origin: left bottom;
   -webkit-text-stroke: clamp(8px, 1.4vw, 14px) var(--logo-stroke); paint-order: stroke fill;
   text-shadow: 0 clamp(5px, .9vw, 9px) 0 var(--logo-stroke);
 }
+.hero-sub { display: block; margin-top: 22px; font-family: var(--body); font-weight: 800; font-size: clamp(18px, 2.4vw, 22px); line-height: 1.3; color: var(--ink); letter-spacing: 0; }
 .opener .lede { font-size: 19px; max-width: 56ch; color: var(--muted); margin: 0 0 40px; }
 
 .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; max-width: 760px; }
@@ -92,6 +94,15 @@ details.help summary::-webkit-details-marker { display: none; }
 details.help summary::before { content: '+'; width: 24px; height: 24px; flex: none; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; line-height: 1; }
 details.help[open] summary::before { content: '\2212'; }
 details.help .body { padding: 0 18px 18px; }
+
+/* ---------- questions + footer (start screen) ---------- */
+.faq { max-width: 760px; margin-top: 18px; }
+.faq > h2 { font-size: 30px; margin: 0 0 4px; }
+.faq details.help { margin-top: 10px; max-width: none; }
+.faq summary h3 { font-family: var(--body); font-weight: 800; font-size: 17px; letter-spacing: 0; margin: 0; }
+.faq .body p { margin: 0; max-width: 64ch; }
+footer.foot { border-top: 1.5px solid var(--line); margin-top: 20px; padding: 18px 0 0; color: var(--muted); font-size: 14px; }
+footer.foot p { margin: 0; max-width: 70ch; }
 .way { border-top: 1px solid var(--line); padding: 14px 0 2px; }
 .way h3 { margin: 0 0 6px; font-size: 19px; }
 .way ol { margin: 0; padding-left: 20px; }
@@ -254,3 +265,5 @@ dialog::backdrop { background: var(--backdrop); }
   .steps > li::after { left: 18px; top: 42px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.noscript { margin: 20px; padding: 14px 18px; border-radius: 10px; background: #FFF4C4; color: #14233A; font-weight: 700; }
