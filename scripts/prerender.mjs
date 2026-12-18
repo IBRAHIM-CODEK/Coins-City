@@ -28,7 +28,9 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: 'Coins City',
-    alternateName: 'Subway Surfers City Save Editor',
+    alternateName: ['Subway Surfers City Save Editor', 'Subway Surfers City Coins Editor'],
+    keywords:
+      'Subway Surfers City, Subway Surfers City save editor, Subway Surfers City coins, Subway Surfers City keys, Subway Surfers coins, Subway Surfers City mod APK alternative, Subway Surfers City hack alternative',
     url: `${site}/`,
     description:
       'Free Subway Surfers City save editor. Change coins, keys, surfers, boards and your level in your profile file, in your browser.',

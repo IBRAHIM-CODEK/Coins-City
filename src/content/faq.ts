@@ -11,6 +11,18 @@ export const FAQ: Faq[] = [
     a: 'A free save editor for Subway Surfers City. It opens the game\'s profile save file, lets you change coins, keys, revive cans, tokens, surfers, boards, your level and the season pass, then gives you back an edited file to put on your phone.',
   },
   {
+    q: 'How do I get more coins in Subway Surfers City?',
+    a: 'In the game you earn coins by running and from rewards. With Coins City you set the number yourself: open your profile save here, go to Wallet, enter how many coins (or keys) you want, up to 2,147,483,647, then download the file and put it back on your phone.',
+  },
+  {
+    q: 'Is this a Subway Surfers City hack or mod APK?',
+    a: 'No. A mod APK replaces the official game with a modified copy from an unknown source, which can carry malware and won\'t update from the Play Store. Coins City doesn\'t touch the game app at all: it edits your own save file, so you keep the official Subway Surfers City and nothing gets installed.',
+  },
+  {
+    q: 'Does it work with the original Subway Surfers?',
+    a: 'No. Coins City is made for Subway Surfers City save files only. It checks the file when you open it and tells you if it isn\'t a Subway Surfers City save.',
+  },
+  {
     q: 'Where is the Subway Surfers City save file?',
     a: 'On Android it\'s at Internal storage › Android › data › com.sybogames… › files › enc › profile (or directly inside files). Android 11 and newer hide the Android › data folder from most file apps. To reach it, copy the file over USB with a computer, or use a file manager such as File Manager + or one that works with Shizuku.',
   },
