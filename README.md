@@ -77,9 +77,10 @@ Surfer and board names come from the original web decryptor this project is base
   After changing the design, regenerate them with `node scripts/render-images.mjs` (needs Chrome or Edge).
 - `src/seo.test.tsx` checks the head tags, that the files exist, and that the start screen pre-renders.
 
-**The site's address.** Canonical tags, the sitemap and preview images need the full address. On Vercel it's
-picked up automatically from the production domain. To use a custom domain, or to build elsewhere, set the
-`SITE_URL` environment variable (for example `https://coins.example.com`).
+**The site's address.** Canonical tags, the sitemap and preview images need the full address. It's
+`https://coins-city-subway-surfers.vercel.app` (`PRODUCTION_URL` in `scripts/prerender.mjs`); the old
+`coins-city.vercel.app` redirects there. If the domain changes, update that constant, or set the `SITE_URL`
+environment variable in Vercel (for example `https://coins.example.com`).
 
 **After the first deploy:** add the site to [Google Search Console](https://search.google.com/search-console)
 and [Bing Webmaster Tools](https://www.bing.com/webmasters), then submit `/sitemap.xml` in each. That's what gets

@@ -8,8 +8,9 @@
  *   from the guide.html template;
  * - adds structured data (JSON-LD) and writes robots.txt and sitemap.xml.
  *
- * The site's address comes from SITE_URL if set, else Vercel's production domain
- * (VERCEL_PROJECT_PRODUCTION_URL, set automatically on Vercel builds).
+ * The site's address is SITE_URL if set, else the production address below. It's fixed rather
+ * than read from Vercel, because Vercel may report the project's older, shorter domain
+ * (coins-city.vercel.app, which now redirects here).
  */
 import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -17,8 +18,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = `${root}dist/`;
 
-const fromVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-const site = (process.env.SITE_URL || fromVercel || 'https://coins-city.vercel.app').replace(/\/+$/, '');
+const PRODUCTION_URL = 'https://coins-city-subway-surfers.vercel.app';
+const site = (process.env.SITE_URL || PRODUCTION_URL).replace(/\/+$/, '');
 if (!/^https:\/\/[a-z0-9.-]+$/i.test(site)) throw new Error(`SITE_URL must look like https://example.com, got: ${site}`);
 
 const { render, renderGuide, renderNotFound, FAQ, GUIDES, plain } = await import(pathToFileURL(`${root}.ssr/entry-server.js`).href);
