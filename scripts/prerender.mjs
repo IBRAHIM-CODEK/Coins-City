@@ -3,6 +3,9 @@
  * - renders the start screen into dist/index.html so search engines and link previews
  *   see real content without running JavaScript;
  * - fills in the site's address for canonical/Open Graph tags;
+ * - writes each guide page to dist/<slug>.html (served at /<slug> thanks to cleanUrls in
+ *   vercel.json) and the not-found page to dist/404.html,
+ *   from the guide.html template;
  * - adds structured data (JSON-LD) and writes robots.txt and sitemap.xml.
  *
  * The site's address comes from SITE_URL if set, else Vercel's production domain
@@ -18,10 +21,12 @@ const fromVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${proce
 const site = (process.env.SITE_URL || fromVercel || 'https://coins-city.vercel.app').replace(/\/+$/, '');
 if (!/^https:\/\/[a-z0-9.-]+$/i.test(site)) throw new Error(`SITE_URL must look like https://example.com, got: ${site}`);
 
-const { render, FAQ } = await import(pathToFileURL(`${root}.ssr/entry-server.js`).href);
+const { render, renderGuide, renderNotFound, FAQ, GUIDES, plain } = await import(pathToFileURL(`${root}.ssr/entry-server.js`).href);
 
 /** JSON inside <script> must not be able to close the tag. */
 const safeJson = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
+const ldScript = (d) => `<script type="application/ld+json">${safeJson(d)}</script>`;
+const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 const jsonLd = [
   {
@@ -64,6 +69,84 @@ html = html
   .replaceAll('__SITE_URL__', site);
 writeFileSync(htmlPath, html);
 
+// ---------- guide pages and 404, from the guide.html template ----------
+const templatePath = `${dist}guide.html`;
+const template = readFileSync(templatePath, 'utf8');
+for (const mark of ['<!--guide-html-->', '<!--guide-head-->']) {
+  if (!template.includes(mark)) throw new Error(`dist/guide.html is missing ${mark}`);
+}
+
+function headTags({ title, description, url, noindex = false, ld = [] }) {
+  const tags = [
+    `<title>${attr(title)}</title>`,
+    `<meta name="description" content="${attr(description)}">`,
+    noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-image-preview:large">',
+  ];
+  if (!noindex) {
+    tags.push(
+      `<link rel="canonical" href="${url}">`,
+      '<meta property="og:type" content="article">',
+      '<meta property="og:site_name" content="Coins City">',
+      '<meta property="og:locale" content="en_US">',
+      `<meta property="og:url" content="${url}">`,
+      `<meta property="og:title" content="${attr(title)}">`,
+      `<meta property="og:description" content="${attr(description)}">`,
+      `<meta property="og:image" content="${site}/og-image.png">`,
+      '<meta property="og:image:width" content="1200">',
+      '<meta property="og:image:height" content="630">',
+      '<meta name="twitter:card" content="summary_large_image">',
+      `<meta name="twitter:title" content="${attr(title)}">`,
+      `<meta name="twitter:description" content="${attr(description)}">`,
+      `<meta name="twitter:image" content="${site}/og-image.png">`,
+    );
+  }
+  return [...tags, ...preloads, ...ld.map(ldScript)].join('\n  ');
+}
+
+const fillTemplate = (head, body) => template.replace('<!--guide-head-->', () => head).replace('<!--guide-html-->', () => body);
+
+for (const g of GUIDES) {
+  const url = `${site}/${g.slug}`;
+  const ld = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Coins City', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: g.h1, item: url },
+      ],
+    },
+    g.steps
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'HowTo',
+          name: g.h1,
+          description: g.description,
+          image: `${site}/og-image.png`,
+          tool: { '@type': 'HowToTool', name: 'Coins City save editor' },
+          step: g.steps.items.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: plain(s.text) })),
+        }
+      : {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: g.h1,
+          description: g.description,
+          image: `${site}/og-image.png`,
+          mainEntityOfPage: url,
+        },
+  ];
+  writeFileSync(`${dist}${g.slug}.html`, fillTemplate(headTags({ title: g.title, description: g.description, url, ld }), renderGuide(g.slug)));
+}
+
+writeFileSync(
+  `${dist}404.html`,
+  fillTemplate(
+    headTags({ title: 'Page not found | Coins City', description: 'This page doesn’t exist. Open the Subway Surfers City save editor or read the guides.', noindex: true }),
+    renderNotFound(),
+  ),
+);
+rmSync(templatePath);
+
 writeFileSync(`${dist}robots.txt`, `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site}/sitemap.xml\n`);
 
 const today = new Date().toISOString().slice(0, 10);
@@ -72,9 +155,10 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${site}/</loc><lastmod>${today}</lastmod></url>
+${GUIDES.map((g) => `  <url><loc>${site}/${g.slug}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `,
 );
 
 rmSync(`${root}.ssr`, { recursive: true, force: true });
-console.log(`Pre-rendered dist/index.html for ${site} (+ robots.txt, sitemap.xml)`);
+console.log(`Pre-rendered the editor, ${GUIDES.length} guides and 404 for ${site} (+ robots.txt, sitemap.xml)`);

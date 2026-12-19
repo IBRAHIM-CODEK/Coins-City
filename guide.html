@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- Template for the guide pages and the 404 page. scripts/prerender.mjs fills it in for each one. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--guide-head-->
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#E4F1FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C1422" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script src="/theme-init.js"></script>
+</head>
+<body>
+  <div id="root"><!--guide-html--></div>
+  <script type="module" src="/src/guide-entry.ts"></script>
+</body>
+</html>

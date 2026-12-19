@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Dialog } from './components/controls';
 import { FaqSection } from './components/faq';
 import { FindSteps, ReturnSteps } from './components/guides';
+import { GUIDE_LINKS } from './guides/list';
 import { AllValuesPanel, PlayerPanel, RosterPanel, SeasonPanel, WalletPanel } from './components/panels';
 import { child, nodeAt } from './lib/json';
 import { fmtRaw } from './lib/limits';
@@ -144,6 +145,12 @@ export default function App() {
               </li>
             </ol>
             <FaqSection />
+            <nav className="guides-home" aria-labelledby="guides-title">
+              <h2 id="guides-title">Guides</h2>
+              <ul>
+                {GUIDE_LINKS.map((g) => <li key={g.slug}><a href={`/${g.slug}`}>{g.link}</a></li>)}
+              </ul>
+            </nav>
           </section>
         ) : (
           <section aria-label="Editor">

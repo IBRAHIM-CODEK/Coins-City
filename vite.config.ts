@@ -17,6 +17,10 @@ const siteHeaders = Object.fromEntries(
 export default defineConfig({
   plugins: [react()],
   // Keep fonts as files instead of inlining small ones as data: URLs, so the CSP can stay font-src 'self'.
-  build: { assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined) },
+  build: {
+    assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
+    // index.html is the editor; guide.html is the template for the static guide and 404 pages.
+    rollupOptions: { input: { main: 'index.html', guide: 'guide.html' } },
+  },
   preview: { headers: siteHeaders },
 });

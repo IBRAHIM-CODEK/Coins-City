@@ -33,10 +33,12 @@ describe('frontend never sends data anywhere', () => {
     }
     const app = readFileSync(join(root, 'src', 'Root.tsx'), 'utf8');
     expect(app).toMatch(/<Analytics beforeSend=\{scrubUrl\}/);
+    const guides = readFileSync(join(root, 'src', 'guide-entry.ts'), 'utf8');
+    expect(guides).toMatch(/inject\(\{ beforeSend: scrubUrl \}\)/);
   });
 
-  it('index.html has no inline scripts and loads nothing from other sites', () => {
-    const html = readFileSync(join(root, 'index.html'), 'utf8');
+  it.each(['index.html', 'guide.html'])('%s has no inline scripts and loads nothing from other sites', (page) => {
+    const html = readFileSync(join(root, page), 'utf8');
     expect(html).not.toMatch(/<script(?![^>]*\bsrc=)[^>]*>/); // every <script> has a src
     expect(html).not.toMatch(/(src|href)="(https?:)?\/\//); // no third-party URLs
   });

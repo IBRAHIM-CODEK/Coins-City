@@ -4,6 +4,9 @@ import { join } from 'node:path';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { FAQ } from './content/faq';
+import { GUIDES } from './guides/content';
+import { GuidePage, NotFoundPage } from './guides/GuidePage';
+import { GUIDE_LINKS } from './guides/list';
 import { Root } from './Root';
 
 const root = join(__dirname, '..');
@@ -56,5 +59,39 @@ describe('pre-rendered start screen', () => {
       expect(page).toContain(f.q.replace(/'/g, '&#x27;'));
       expect(page).toContain(f.a.slice(0, 40).replace(/'/g, '&#x27;'));
     }
+  });
+});
+
+describe('guide pages', () => {
+  it('each has a unique title and description that fit in search results', () => {
+    for (const g of GUIDES) {
+      expect(g.title, g.slug).toContain('Subway Surfers City');
+      expect(g.title.length, g.slug).toBeLessThanOrEqual(65);
+      expect(g.description.length, g.slug).toBeGreaterThanOrEqual(110);
+      expect(g.description.length, g.slug).toBeLessThanOrEqual(160);
+      expect(g.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    }
+    expect(new Set(GUIDES.map((g) => g.title)).size).toBe(GUIDES.length);
+    expect(new Set(GUIDES.map((g) => g.description)).size).toBe(GUIDES.length);
+  });
+
+  it('render with one h1, the steps, and links back to the editor', () => {
+    for (const g of GUIDES) {
+      const html = renderToString(<GuidePage guide={g} />);
+      expect(html.match(/<h1/g), g.slug).toHaveLength(1);
+      expect(html).toContain('href="/"');
+      for (const s of g.steps?.items ?? []) expect(html).toContain(s.name.replace(/'/g, '&#x27;'));
+      expect(html).not.toContain('**');
+    }
+  });
+
+  it('are all linked from the editor start screen', () => {
+    const page = renderToString(<Root />);
+    expect(GUIDE_LINKS).toHaveLength(GUIDES.length);
+    for (const g of GUIDES) expect(page).toContain(`href="/${g.slug}"`);
+  });
+
+  it('has a not-found page that links home', () => {
+    expect(renderToString(<NotFoundPage />)).toContain('href="/"');
   });
 });

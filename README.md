@@ -67,6 +67,11 @@ Surfer and board names come from the original web decryptor this project is base
   app manifest (`index.html`, `public/site.webmanifest`).
 - **Structured data:** `WebApplication` and `FAQPage` JSON-LD, built from the same questions shown on the page
   (`src/content/faq.ts`).
+- **Guide pages:** one static page per common search, such as `/edit-coins` and `/unlock-all-surfers`. Their text
+  is in `src/guides/content.ts`. Each is written to `dist/<slug>.html` from the `guide.html` template, with its own
+  title, description, canonical URL and HowTo/Article structured data. `cleanUrls` in `vercel.json` serves them
+  without `.html`. To add a guide, add it to `src/guides/content.ts` and `src/guides/list.ts`: it's linked from
+  the start screen and added to the sitemap automatically. A `404.html` page is built the same way.
 - **robots.txt and sitemap.xml** are generated at build time. `/api/` is kept out of search results.
 - **Link preview image and icons:** `public/og-image.png` and the PNG icons come from `scripts/images/`.
   After changing the design, regenerate them with `node scripts/render-images.mjs` (needs Chrome or Edge).
