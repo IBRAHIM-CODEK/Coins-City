@@ -30,6 +30,15 @@ const ldScript = (d) => `<script type="application/ld+json">${safeJson(d)}</scri
 const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 const jsonLd = [
+  // Google takes the site name shown above each search result from this WebSite block.
+  // Without it, sites on vercel.app can be labelled "Vercel".
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Coins City',
+    alternateName: ['Coins City Save Editor', 'Subway Surfers City Save Editor'],
+    url: `${site}/`,
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',

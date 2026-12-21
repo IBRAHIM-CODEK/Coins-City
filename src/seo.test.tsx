@@ -18,7 +18,8 @@ describe('page head', () => {
   it('has a title and description that fit in search results', () => {
     const title = html.match(/<title>(.*?)<\/title>/)?.[1].replace('&amp;', '&') ?? '';
     expect(title).toContain('Subway Surfers City');
-    expect(title.length).toBeLessThanOrEqual(70);
+    expect(title.length).toBeLessThanOrEqual(60); // longer titles get cut off in results
+    expect(title).toContain('Coins City');
     const desc = meta('name', 'description');
     expect(desc).toContain('Subway Surfers City');
     expect(desc.length).toBeGreaterThanOrEqual(110);
